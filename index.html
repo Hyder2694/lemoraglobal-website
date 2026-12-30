@@ -7,11 +7,12 @@
   <meta name="description" content="Lemora Global provides staffing and workforce solutions for growing businesses across professional, administrative, healthcare, logistics, manufacturing, and business support roles." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/playfair.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
+    @font-face { font-family: 'Montserrat'; src: url('assets/montserrat.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+    @font-face { font-family: 'Playfair Display'; src: url('assets/playfair.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
     :root {
       --navy: #0D1B2A;
       /* Accent gold. Passes WCAG AA on navy (6.5:1); fails on white/cream. */
@@ -214,7 +215,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(13,27,42,0.95), rgba(13,27,42,0.82)),
-        url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=80') center/cover;
+        url('assets/hero.webp') center/cover;
       color: var(--white);
     }
 
@@ -441,8 +442,10 @@
     }
 
     .image-panel {
-      min-height: 560px;
-      background: linear-gradient(rgba(13,27,42,0.10), rgba(13,27,42,0.10)), url('https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1100&q=80') center/cover;
+      width: 100%;
+      object-fit: cover;
+      height: 560px;
+      background: var(--navy);
       box-shadow: var(--shadow);
     }
 
@@ -752,7 +755,7 @@
       }
 
       .image-panel {
-        min-height: 360px;
+        height: 360px;
       }
     }
   </style>
@@ -773,7 +776,7 @@
   <header>
     <div class="container nav">
       <a href="#home" class="brand" aria-label="Lemora Global home">
-        <img src="assets/logo-header.png" alt="Lemora Global" />
+        <img src="assets/logo-header.jpg" alt="Lemora Global" width="380" height="173" />
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -870,7 +873,7 @@
 
     <section id="about">
       <div class="container split">
-        <div class="image-panel" aria-label="Professional staffing meeting"></div>
+        <img class="image-panel" src="assets/about.webp" alt="Office team working at their desks" width="1100" height="733" loading="lazy" />
         <div class="content-panel">
           <div class="eyebrow">About Us</div>
           <h2>A staffing partner built on trust, speed, and fit.</h2>
@@ -931,7 +934,7 @@
             <div class="eyebrow">Insights</div>
             <h2>Practical hiring insights for employers and candidates.</h2>
           </div>
-          <p>Use this space later for hiring tips, workforce trends, interview guidance, and company updates.</p>
+          <p>Straightforward guidance on hiring, interviewing, and presenting your experience.</p>
         </div>
 
         <div class="cards">
@@ -991,7 +994,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-logo">
-          <img src="assets/logo-white.png" alt="Lemora Global" />
+          <img src="assets/logo-white-sm.png" alt="Lemora Global" width="420" height="178" loading="lazy" />
           <p style="max-width: 320px;">Staffing and workforce solutions for growing businesses and career-focused professionals.</p>
         </div>
         <div class="footer-col">
