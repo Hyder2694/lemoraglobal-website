@@ -340,7 +340,9 @@
     .stat strong {
       display: block;
       font-family: 'Playfair Display', serif;
-      font-size: 34px;
+      font-size: 46px;
+      font-variant-numeric: lining-nums;
+      line-height: 1.1;
       color: var(--navy);
     }
 
@@ -353,8 +355,6 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
-
-    .stat[data-todo] strong { font: 700 17px/45px 'Montserrat', sans-serif; color: #7a4b00; background: #ffe9b8; padding: 0 10px; width: max-content; }
 
     .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; counter-reset: step; }
     .steps li { counter-increment: step; border-top: 2px solid var(--gold); padding-top: 20px; }
@@ -804,12 +804,11 @@
     </section>
 
     <div class="container stats">
-      <!-- Replace each data-todo tile with a real figure, e.g. <strong data-count="250">250</strong> -->
       <div class="stats-grid">
-        <div class="stat" data-todo><strong>Add number</strong><span>Placements made</span></div>
-        <div class="stat" data-todo><strong>Add number</strong><span>Days to first shortlist</span></div>
+        <div class="stat"><strong data-count="1000" data-suffix="+">1,000+</strong><span>Placements made</span></div>
         <div class="stat"><strong data-count="10">10</strong><span>Industries served</span></div>
         <div class="stat"><strong data-count="6">6</strong><span>Hiring services</span></div>
+        <div class="stat"><strong data-count="4">4</strong><span>Ways to hire: permanent, contract, contract-to-hire, temporary</span></div>
       </div>
     </div>
 
@@ -1046,7 +1045,7 @@
         const end = Number(target.dataset.count), start = performance.now();
         const step = (now) => {
           const p = Math.min((now - start) / 1200, 1);
-          target.textContent = Math.round(end * (1 - (1 - p) ** 3)).toLocaleString('en-US');
+          target.textContent = Math.round(end * (1 - (1 - p) ** 3)).toLocaleString('en-US') + (target.dataset.suffix || '');
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
