@@ -356,6 +356,7 @@
       letter-spacing: 0.08em;
     }
 
+    .more { color: var(--gold-deep); text-decoration: underline; font-weight: 600; }
     .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; counter-reset: step; }
     .steps li { counter-increment: step; border-top: 2px solid var(--gold); padding-top: 20px; }
     .steps li::before { content: counter(step); display: block; font: 700 38px/1 'Playfair Display', serif; color: var(--gold-deep); margin-bottom: 14px; }
@@ -864,7 +865,7 @@
             <div class="eyebrow">How We Screen</div>
             <h2>AI does the reading. People make the decisions.</h2>
           </div>
-          <p>AI helps us get through resumes quickly and consistently. A recruiter reviews every candidate before you see them.</p>
+          <p>AI helps us get through resumes quickly and consistently. A recruiter reviews every candidate before you see them. <a class="more" href="privacy-policy.html">How we use AI and your data</a></p>
         </div>
         <ol class="steps">
           <li><h3>Define the role</h3><p>We agree on the must-have skills, schedule, location, and pay range with you.</p></li>
